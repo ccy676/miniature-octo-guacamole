@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>家庭积分管理</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1 class="app-title">🌟 小小积分王国</h1>
+      <div class="child-selector" id="child-selector">
+        <!-- child buttons rendered by JS -->
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- 首页：完成任务 / 兑换 -->
+      <section id="page-home" class="page active">
+        <div class="balance-card" id="home-balance">
+          <span class="balance-label">当前积分</span>
+          <span class="balance-value" id="balance-value">0</span>
+        </div>
+
+        <div class="task-section">
+          <h2 class="section-title">✨ 赚积分</h2>
+          <div class="task-grid" id="earn-grid"></div>
+        </div>
+
+        <div class="task-section">
+          <h2 class="section-title">🎁 花积分 / 兑换</h2>
+          <div class="task-grid" id="consume-grid"></div>
+        </div>
+      </section>
+
+      <!-- 积分榜 / 记录 -->
+      <section id="page-records" class="page">
+        <div class="balance-card balance-card--small" id="records-balance">
+          <span class="balance-label">当前积分</span>
+          <span class="balance-value" id="records-balance-value">0</span>
+        </div>
+
+        <div class="stats-grid" id="stats-container"></div>
+
+        <div class="records-header">
+          <h2 class="section-title">📋 积分记录</h2>
+          <span class="records-hint">← 左滑删除</span>
+        </div>
+        <ul class="records-list" id="records-list"></ul>
+        <div class="empty-state" id="records-empty" style="display:none;">
+          <div class="empty-icon">📝</div>
+          <p>暂无记录</p>
+        </div>
+      </section>
+
+      <!-- 任务管理 -->
+      <section id="page-tasks" class="page">
+        <div class="manage-section">
+          <div class="manage-header">
+            <h2 class="section-title">✨ 赚积分任务</h2>
+            <button class="btn-add" data-type="earn">➕ 添加</button>
+          </div>
+          <ul class="manage-list" id="manage-earn-list"></ul>
+        </div>
+
+        <div class="manage-section">
+          <div class="manage-header">
+            <h2 class="section-title">🎁 花积分任务</h2>
+            <button class="btn-add" data-type="consume">➕ 添加</button>
+          </div>
+          <ul class="manage-list" id="manage-consume-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- 添加任务模态框 -->
+    <div class="modal-overlay" id="task-modal" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-header">
+          <h2 id="modal-title">添加任务</h2>
+          <button class="modal-close" id="modal-close" aria-label="关闭">✕</button>
+        </div>
+        <form class="modal-body" id="task-form">
+          <input type="hidden" id="task-type" />
+
+          <label class="form-label" for="task-name">任务名称</label>
+          <input class="form-input" id="task-name" type="text" placeholder="例如：整理书包" required />
+
+          <label class="form-label" for="task-points">积分</label>
+          <input class="form-input" id="task-points" type="number" min="1" step="1" placeholder="10" required />
+
+          <label class="form-label">选择图标</label>
+          <div class="icon-picker" id="icon-picker"></div>
+          <input type="hidden" id="task-icon" required />
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" id="modal-cancel">取消</button>
+            <button type="submit" class="btn btn-primary">保存</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">首页</span>
+      </button>
+      <button class="nav-item" data-tab="records">
+        <span class="nav-icon">🏆</span>
+        <span class="nav-label">积分榜</span>
+      </button>
+      <button class="nav-item" data-tab="tasks">
+        <span class="nav-icon">🎨</span>
+        <span class="nav-label">任务</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
